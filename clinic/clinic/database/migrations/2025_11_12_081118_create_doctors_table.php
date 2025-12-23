@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration{ public function up(){ Schema::create('doctors',function(Blueprint \){ \->id(); \->foreignId('user_id')->constrained('users')->cascadeOnDelete(); \->foreignId('specialty_id')->constrained('specialties'); \->text('bio')->nullable(); \->unsignedSmallInteger('years_experience')->default(5); \->time('start_time')->default('08:00'); \->time('end_time')->default('11:00'); \->unsignedSmallInteger('slot_minutes')->default(30); \->timestamps();}); } public function down(){ Schema::dropIfExists('doctors'); } };
